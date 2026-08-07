@@ -1,0 +1,32 @@
+---
+- name: Install Whisper from GitHub repository into global virtualenv
+  ansible.builtin.pip:
+    name: "{{ whisper_package_repo }}"
+    virtualenv: "{{ whisper_virtualenv }}"
+    virtualenv_command: "{{ whisper_python_interpreter }} -m venv"
+    state: "{{ 'latest' if whisper_upgrade else 'present' }}"
+  become: true
+  when: whisper_install_from_repo | bool
+
+- name: Install Whisper package from PyPI into global virtualenv
+  ansible.builtin.pip:
+    name: "{{ whisper_package_name + ('==' + whisper_version if whisper_version else '') }}"
+    virtualenv: "{{ whisper_virtualenv }}"
+    virtualenv_command: "{{ whisper_python_interpreter }} -m venv"
+    state: "{{ 'latest' if whisper_upgrade else 'present' }}"
+  become: true
+  when: not whisper_install_from_repo | bool
+
+- name: Symlink whisper binary into system bin directory
+  ansible.builtin.file:
+    src: "{{ whisper_virtualenv }}/bin/whisper"
+    dest: "{{ whisper_bin_dir }}/whisper"
+    state: link
+    force: true
+  become: true
+
+- name: Verify whisper is globally available
+  ansible.builtin.command: "{{ whisper_bin_dir }}/whisper --help"
+  register: whisper_verify
+  changed_when: false
+  become: true

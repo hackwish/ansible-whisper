@@ -1,0 +1,32 @@
+---
+- name: Check Homebrew availability
+  ansible.builtin.command: brew --version
+  register: whisper_brew_check
+  changed_when: false
+  failed_when: false
+  become: false
+
+- name: Fail if Homebrew is not installed
+  ansible.builtin.fail:
+    msg: "Homebrew is required on macOS. Install it from https://brew.sh before running this role."
+  when: whisper_brew_check.rc != 0
+
+- name: Get Homebrew prefix
+  ansible.builtin.command: brew --prefix
+  register: whisper_brew_prefix
+  changed_when: false
+  become: false
+
+- name: Install Homebrew packages
+  community.general.homebrew:
+    name: "{{ whisper_mac_packages }}"
+    state: present
+    update_homebrew: true
+  become: false
+
+- name: Resolve Homebrew Python for the virtualenv
+  ansible.builtin.set_fact:
+    whisper_python_interpreter: "{{ whisper_brew_prefix.stdout }}/bin/python3"
+
+- name: Install Whisper globally on macOS
+  ansible.builtin.include_tasks: install.yml

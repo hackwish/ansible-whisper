@@ -1,0 +1,42 @@
+---
+whisper_install_from_repo: false
+whisper_package_name: openai-whisper
+whisper_package_repo: git+https://github.com/openai/whisper.git
+whisper_version: ""
+whisper_upgrade: false
+
+whisper_virtualenv: /opt/whisper
+whisper_bin_dir: /usr/local/bin
+whisper_python_interpreter: python3
+
+whisper_linux_packages:
+  apt:
+    - git
+    - python3
+    - python3-venv
+    - ffmpeg
+  dnf:
+    - git
+    - python3
+    - python3-pip
+    - ffmpeg
+  yum:
+    - git
+    - python3
+    - python3-pip
+    - ffmpeg
+  pacman:
+    - git
+    - python
+    - python-pip
+    - ffmpeg
+  zypper:
+    - git
+    - python3
+    - python3-pip
+    - ffmpeg
+
+whisper_mac_packages:
+  - git
+  - python
+  - ffmpeg

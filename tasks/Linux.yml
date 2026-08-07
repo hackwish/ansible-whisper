@@ -1,0 +1,9 @@
+---
+- name: Install Linux system dependencies
+  ansible.builtin.package:
+    name: "{{ whisper_linux_packages[ansible_facts['pkg_mgr']] }}"
+    state: present
+  become: true
+
+- name: Install Whisper globally on Linux
+  ansible.builtin.include_tasks: install.yml

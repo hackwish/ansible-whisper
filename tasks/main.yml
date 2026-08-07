@@ -1,0 +1,15 @@
+---
+- name: Fail on unsupported platform
+  ansible.builtin.fail:
+    msg: "This role supports Linux (apt/dnf/yum/pacman/zypper) and macOS with Homebrew."
+  when: >
+    ansible_facts['system'] != 'Darwin' and
+    ansible_facts['pkg_mgr'] not in whisper_linux_packages
+
+- name: Install Whisper on Linux
+  ansible.builtin.include_tasks: Linux.yml
+  when: ansible_facts['system'] != 'Darwin'
+
+- name: Install Whisper on macOS
+  ansible.builtin.include_tasks: Darwin.yml
+  when: ansible_facts['system'] == 'Darwin'

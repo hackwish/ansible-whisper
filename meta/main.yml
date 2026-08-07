@@ -1,0 +1,37 @@
+---
+galaxy_info:
+  author: ansible-whisper
+  description: Instala la herramienta Whisper globalmente en Linux o macOS.
+  license: MIT
+  min_ansible_version: "2.13"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - focal
+        - jammy
+        - noble
+    - name: Debian
+      versions:
+        - bullseye
+        - bookworm
+    - name: EL
+      versions:
+        - "8"
+        - "9"
+    - name: Fedora
+      versions:
+        - "39"
+        - "40"
+    - name: GenericLinux
+    - name: SLES
+    - name: macOS
+      versions:
+        - all
+  galaxy_tags:
+    - whisper
+    - transcription
+    - speechtotext
+    - openai
+    - audio
+
+dependencies: []
