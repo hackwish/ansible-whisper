@@ -1,0 +1,8 @@
+---
+# test.yml
+
+- name: Test whisper installation
+  hosts: all
+  gather_facts: true
+  roles:
+    - ansible-whisper
